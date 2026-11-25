@@ -16,6 +16,7 @@ Registro de mi aprendizaje de Go desde cero. Cada carpeta es un ejercicio; el hi
 | `ejercicio10` | Repaso: salida anticipada, map de vistos, contar y filtrar, map como catálogo |
 | `ejercicio11` | Errores: devolver `(valor, error)`, el `ok` de un map, revisar errores |
 | `ejercicio12` | Punteros (`&`, `*`, `nil`) y constructores |
+| `ejercicio13` | Métodos: receptor por valor y por puntero, `String()` *(en progreso)* |
 
 ## Ejecutar
 
