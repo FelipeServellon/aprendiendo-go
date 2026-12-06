@@ -24,7 +24,9 @@ Ej: Monto(100).ConDescuento(10) -> 90
 Ej: Monto(250).ConDescuento(20) -> 200
 */
 func (m Monto) ConDescuento(porcentaje float64) Monto {
-	return 0
+	c := Monto(porcentaje)
+	conDescuento := m * (c / 100)
+	return m - conDescuento
 }
 
 /*
