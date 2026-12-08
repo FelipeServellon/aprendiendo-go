@@ -35,9 +35,7 @@ Reponer suma «cantidad» al «Stock» del producto original.
 Ej: leche := Producto{"Leche", 10, 5}; leche.Reponer(3) -> leche.Stock queda en 8
 */
 func (p *Producto) Reponer(cantidad int) {
-
 	p.Stock = p.Stock + cantidad
-
 }
 
 /*
@@ -50,7 +48,14 @@ Ej: Stock 5, Vender(3) -> nil (queda 2)
 Ej: Stock 5, Vender(9) -> ErrSinStock (sigue en 5)
 */
 func (p *Producto) Vender(cantidad int) error {
-	return nil
+	nuevoStock:=0
+	
+	if cantidad > p.Stock{
+		return ErrSinStock
+	}
+
+
+	return nuevoStock = p.Stock - cantidad, nil
 }
 
 /*
