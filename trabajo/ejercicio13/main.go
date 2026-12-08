@@ -48,14 +48,13 @@ Ej: Stock 5, Vender(3) -> nil (queda 2)
 Ej: Stock 5, Vender(9) -> ErrSinStock (sigue en 5)
 */
 func (p *Producto) Vender(cantidad int) error {
-	nuevoStock:=0
-	
-	if cantidad > p.Stock{
+
+	if cantidad > p.Stock {
 		return ErrSinStock
 	}
+	p.Stock = p.Stock - cantidad
 
-
-	return nuevoStock = p.Stock - cantidad, nil
+	return nil
 }
 
 /*
