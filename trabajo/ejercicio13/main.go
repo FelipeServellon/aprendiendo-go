@@ -48,12 +48,10 @@ Ej: Stock 5, Vender(3) -> nil (queda 2)
 Ej: Stock 5, Vender(9) -> ErrSinStock (sigue en 5)
 */
 func (p *Producto) Vender(cantidad int) error {
-
 	if cantidad > p.Stock {
 		return ErrSinStock
 	}
 	p.Stock = p.Stock - cantidad
-
 	return nil
 }
 
@@ -65,18 +63,18 @@ Ej: Monto(1500).String() -> "$1500.00"
 Ej: fmt.Println(Monto(9.5)) -> $9.50
 */
 func (m Monto) String() string {
-	return ""
+	return fmt.Sprintf("$%.2f", m)
 }
 
 func main() {
-	fmt.Println(Monto(100).ConDescuento(10))
+	fmt.Println("Respuesta de ejercicio 1:", Monto(100).ConDescuento(10))
 
 	leche := Producto{Nombre: "Leche", Precio: 10, Stock: 5}
 	leche.Reponer(3)
-	fmt.Println(leche.Stock)
+	fmt.Println("Respuesta de ejercicio 2:", leche.Stock)
 
-	fmt.Println(leche.Vender(2), leche.Stock)
-	fmt.Println(leche.Vender(99), leche.Stock)
+	fmt.Println("Respuesta de ejercicio 3:", leche.Vender(2), leche.Stock)
+	fmt.Println("Respuesta de ejercicio 3:", leche.Vender(99), leche.Stock)
 
-	fmt.Println(Monto(1500))
+	fmt.Println("Respuesta de ejercicio 4:", Monto(1500))
 }
