@@ -38,6 +38,11 @@ Ej: catalogo {"Leche": 10}, Existe(catalogo, "Café") -> false
 Ej: catalogo {"Agua": 0}, Existe(catalogo, "Agua") -> true
 */
 func Existe(catalogo map[string]float64, nombre string) bool {
+
+	_, existe := catalogo[nombre]
+	if existe {
+		return true
+	}
 	return false
 }
 
