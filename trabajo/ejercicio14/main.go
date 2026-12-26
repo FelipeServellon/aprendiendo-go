@@ -54,7 +54,15 @@ Ej: BuscarProducto(lista, "Pan") -> {Pan 3 2}, nil
 Ej: BuscarProducto(lista, "Café") -> { 0 0}, ErrNoEncontrado
 */
 func BuscarProducto(productos []Producto, nombre string) (Producto, error) {
-	return Producto{Nombre: "sin resolver"}, nil
+
+	for _, e := range productos {
+
+		if e.Nombre == nombre {
+			return e, nil
+		}
+
+	}
+	return Producto{"", 0, 0}, ErrNoEncontrado
 }
 
 /*

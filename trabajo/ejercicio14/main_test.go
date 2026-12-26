@@ -45,7 +45,7 @@ func TestBuscarProducto(t *testing.T) {
 	}
 	p, err = BuscarProducto(listaBase(), "Café")
 	if !errors.Is(err, ErrNoEncontrado) || p != (Producto{}) {
-		t.Errorf("BuscarProducto(lista, \"Café\") = %v, %v; se esperaba Producto{}, ErrNoEncontrado", p, err)
+		t.Errorf("BuscarProducto(lista, \"Café\") = %v, %v; se esperaba { 0 0}, producto no encontrado", p, err)
 	}
 }
 
