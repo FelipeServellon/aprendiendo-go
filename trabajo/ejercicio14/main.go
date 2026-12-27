@@ -74,7 +74,13 @@ Ej: Agregar([{Leche 10 5}], {Pan 3 2}) -> [{Leche 10 5} {Pan 3 2}], nil
 Ej: Agregar([{Leche 10 5}], {Leche 12 1}) -> [{Leche 10 5}], ErrDuplicado
 */
 func Agregar(productos []Producto, nuevo Producto) ([]Producto, error) {
-	return nil, nil
+	for _, n := range productos {
+		if nuevo.Nombre == n.Nombre {
+			return productos, ErrDuplicado
+		}
+	}
+	productos = append(productos, nuevo)
+	return productos, nil
 }
 
 func main() {
